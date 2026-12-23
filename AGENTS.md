@@ -16,7 +16,7 @@ Do not catalog files or restate information evident from their names and locatio
 - Keep focused module tests beside their source: `foo.test.ts` and `foo.type-test.ts` test `foo.ts`.
 - Test each behavior at the lowest level that can check it: a helper directly, a module that combines helpers by its own unit tests.
 - Keep integration and package-boundary tests in `tests/`.
-- Name runtime tests `*.test.ts` and compile-only type tests `*.type-test.ts`.
+- Name runtime tests `*.test.ts`, compile-only type tests `*.type-test.ts`, and the test of the packed package `*.package-test.ts`.
 - Keep `src/index.ts` limited to explicit public exports.
 - Export from `src/index.ts` every type that the inferred types of public values reference, so that the declarations of a consumer module can name them.
 - Treat `package.json` exports and supported runtimes as public contracts.
@@ -96,10 +96,11 @@ Describe the user-visible change.
   When values differ only by order, number them with digits, such as `entity1` and `entity2`, instead of ordinal words, such as `first` and `second`.
 - Keep tests deterministic so a failure repeats on every run.
   Generate random inputs from an explicit seed and print the seed in failure messages so the failing input can be replayed.
+- Add a scenario to the package test only if it can pass on the sources and fail because of how the package is built, published, installed, resolved, or imported; npm-consumer's [guide to choosing what to test](https://github.com/IlyaSemenov/npm-consumer#choosing-what-to-test) lists such scenarios.
 - Keep PostgreSQL tests non-concurrent because they share a database and lock names.
 
 ## Checks
 
 - Run the `types` script when public types or TypeScript configuration change.
 - Run the `test` script when behavior changes.
-- Run the `build` script when package exports, declarations, or supported runtimes change.
+- Run the `test:package` script when package exports, declarations, the build configuration, or supported versions change; it builds the package first.
